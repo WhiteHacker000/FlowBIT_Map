@@ -1,0 +1,43 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e6]:
+      - img [ref=e8]
+      - text: FlowMap
+    - navigation [ref=e10]:
+      - button "Map View" [ref=e11]:
+        - img [ref=e12]
+        - text: Map View
+      - button "Layers" [ref=e14]:
+        - img [ref=e15]
+        - text: Layers
+      - button "Draw" [ref=e19]:
+        - img [ref=e20]
+        - text: Draw
+      - button "Search" [ref=e25]:
+        - img [ref=e26]
+        - text: Search
+    - button "Settings" [ref=e30]:
+      - img [ref=e31]
+      - text: Settings
+    - button "Toggle Sidebar" [ref=e34]:
+      - img [ref=e35]
+  - main [ref=e37]:
+    - generic [ref=e38]:
+      - generic:
+        - region "Map" [ref=e39]
+        - group [ref=e40]:
+          - generic "Toggle attribution" [ref=e41] [cursor=pointer]
+          - link "MapLibre" [ref=e43] [cursor=pointer]:
+            - /url: https://maplibre.org/
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - button "Zoom In" [ref=e46]:
+            - img [ref=e47]
+          - button "Zoom Out" [ref=e48]:
+            - img [ref=e49]
+        - button "Reset North" [ref=e50]:
+          - img [ref=e51]
+```
