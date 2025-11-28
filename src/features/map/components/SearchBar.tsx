@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Loader2, Edit3 } from 'lucide-react';
+import { Search, Loader2, MapPin } from 'lucide-react';
 import { useMapStore } from '../store/map-store';
 
 interface SearchResult {
@@ -69,32 +69,36 @@ export const SearchBar: React.FC = () => {
     };
 
     return (
-        <div className="relative">
-            <div className="relative">
+        <div className="relative z-50">
+            <div className="relative group">
                 <input
                     type="text"
                     value={query}
                     onChange={handleInputChange}
                     onFocus={() => query && setShowResults(true)}
-                    placeholder="Search for a city, town... or draw area on map"
-                    className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-10 text-sm text-gray-700 placeholder-gray-400 focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange"
+                    placeholder="Search city or place..."
+                    className="input-modern pl-11 pr-10 shadow-sm transition-shadow duration-200 hover:shadow-md"
                 />
-                <Search className="absolute left-3 top-2.5 text-gray-400" size={18} />
-                <Edit3 className="absolute right-3 top-2.5 text-gray-400" size={16} />
+                <div className="absolute left-3.5 top-2.5 text-neutral-400 transition-colors duration-200 group-focus-within:text-brand-500">
+                    <Search size={18} />
+                </div>
                 {isLoading && (
-                    <Loader2 className="absolute right-3 top-2.5 animate-spin text-brand-orange" size={18} />
+                    <div className="absolute right-3.5 top-2.5 animate-spin text-brand-500">
+                        <Loader2 size={18} />
+                    </div>
                 )}
             </div>
 
             {showResults && results.length > 0 && (
-                <div className="absolute z-10 mt-1 w-full rounded-lg border border-gray-200 bg-white shadow-lg">
+                <div className="absolute mt-2 w-full overflow-hidden rounded-xl glass-panel animate-slide-up">
                     {results.map((result) => (
                         <button
                             key={result.place_id}
                             onClick={() => handleSelect(result)}
-                            className="w-full border-b border-gray-100 p-3 text-left text-sm text-gray-700 last:border-b-0 hover:bg-gray-50"
+                            className="flex w-full items-start gap-3 border-b border-neutral-100/50 p-3 text-left text-sm text-neutral-700 last:border-b-0 hover:bg-brand-50/50 transition-colors duration-150"
                         >
-                            <div className="line-clamp-2">{result.display_name}</div>
+                            <MapPin size={16} className="mt-0.5 shrink-0 text-brand-400" />
+                            <span className="line-clamp-2">{result.display_name}</span>
                         </button>
                     ))}
                 </div>

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import maplibregl from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
 import { useMapStore } from '../store/map-store';
 
 export const MapView: React.FC = () => {
@@ -12,23 +11,26 @@ export const MapView: React.FC = () => {
 
         const map = new maplibregl.Map({
             container: mapContainer.current,
+            attributionControl: false,
+            fadeDuration: 0, // Faster tile appearance
+            renderWorldCopies: false, // Optimization
+            maxTileCacheSize: 100, // Cache more tiles
             style: {
                 version: 8,
                 sources: {
                     'wms-aerial': {
                         type: 'raster',
                         tiles: [
-                            'https://www.wms.nrw.de/geobasis/wms_nw_dop?bbox={bbox-epsg-3857}&format=image/png&service=WMS&version=1.1.1&request=GetMap&srs=EPSG:3857&transparent=true&width=256&height=256&layers=nw_dop_rgb'
+                            'https://www.wms.nrw.de/geobasis/wms_nw_dop?bbox={bbox-epsg-3857}&format=image/jpeg&service=WMS&version=1.1.1&request=GetMap&srs=EPSG:3857&width=512&height=512&layers=nw_dop_rgb'
                         ],
-                        tileSize: 256
+                        tileSize: 512 // Reduces requests by 75%
                     },
                     'osm-labels': {
                         type: 'raster',
                         tiles: [
                             'https://a.tile.openstreetmap.org/{z}/{x}/{y}.png'
                         ],
-                        tileSize: 256,
-                        attribution: '&copy; OpenStreetMap contributors'
+                        tileSize: 256
                     }
                 },
                 layers: [
@@ -37,7 +39,8 @@ export const MapView: React.FC = () => {
                         type: 'raster',
                         source: 'wms-aerial',
                         paint: {
-                            'raster-opacity': 1
+                            'raster-opacity': 1,
+                            'raster-fade-duration': 0
                         }
                     },
                     {
@@ -45,7 +48,8 @@ export const MapView: React.FC = () => {
                         type: 'raster',
                         source: 'osm-labels',
                         paint: {
-                            'raster-opacity': 0.4  // Semi-transparent labels overlay
+                            'raster-opacity': 0.4,
+                            'raster-fade-duration': 0
                         }
                     }
                 ]
@@ -55,7 +59,7 @@ export const MapView: React.FC = () => {
         });
 
         // Add navigation controls
-        map.addControl(new maplibregl.NavigationControl(), 'top-right');
+        // Navigation controls are handled by custom MapControls component
 
         map.on('load', () => {
             setMap(map);
@@ -67,5 +71,5 @@ export const MapView: React.FC = () => {
         };
     }, [setMap]);
 
-    return <div ref={mapContainer} className="h-full w-full" />;
+    return <div ref={mapContainer} className="h-full w-full" style={{ height: '100%', width: '100%' }} />;
 };

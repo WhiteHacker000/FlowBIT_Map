@@ -4,7 +4,7 @@ import { MapControls } from './MapControls';
 
 export const MapContainer: React.FC = () => {
     return (
-        <div className="relative h-full w-full bg-gray-100">
+        <div className="relative h-full w-full">
             <MapView />
             <MapControls />
         </div>
