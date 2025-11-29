@@ -81,13 +81,6 @@ export const Sidebar: React.FC = () => {
                 </div>
             </div>
 
-            {/* Footer */}
-            <div className="p-4 border-t border-neutral-100 bg-white/30">
-                <div className="flex items-center justify-between text-xs text-neutral-400">
-                    <span>v1.0.0</span>
-                    <span>Powered by Gemini</span>
-                </div>
-            </div>
 
             {/* Toggle Button */}
             <button
