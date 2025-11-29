@@ -1,74 +1,173 @@
-# Flowbit Map Challenge
+# FlowBIT Map 🗺️
 
-A high-performance, production-ready map application built with React, TypeScript, Vite, and MapLibre GL JS.
+A high-performance, production-ready geospatial map application with interactive drawing tools and real-time geocoding.
 
-## Features
--   **WMS Layer Support**: Displays high-resolution DOP data from NRW.
--   **Vector Drawing Tools**: Draw points and polygons with `mapbox-gl-draw`.
--   **Persistence**: Drawn shapes are saved to LocalStorage and restored on reload.
--   **Geocoding**: Search for places using Nominatim (OpenStreetMap).
--   **Responsive Design**: Collapsible sidebar and mobile-friendly layout.
--   **Custom Controls**: Zoom and bearing controls matching the design.
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![React](https://img.shields.io/badge/React-18.2-61dafb.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178c6.svg)
 
-## Architecture
+## 🚀 Quick Start
 
-### Map Library Choice: MapLibre GL JS
-I chose **MapLibre GL JS** over Leaflet and OpenLayers for the following reasons:
-1.  **Performance**: It uses WebGL, which is critical for rendering "1000+ markers/polygons" smoothly. Leaflet struggles with large vector datasets without complex plugins (e.g., PixiJS).
-2.  **Modern Stack**: It fits perfectly with a modern React + TypeScript stack.
-3.  **Vector Tiles**: Future-proofs the application if we switch from WMS to Vector Tiles for even better performance.
-4.  **Tradeoff**: WMS support is raster-based. I ensured the WMS service supports `EPSG:3857` (Web Mercator) to avoid client-side reprojection issues.
+```bash
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Run tests
+npm run test
+```
+
+Visit `http://localhost:5173` to see the application.
+
+## ✨ Features
+
+- 🗺️ **Interactive Map** - High-performance WebGL rendering with MapLibre GL
+- ✏️ **Drawing Tools** - Create polygons, lines, and points
+- 💾 **Auto-Save** - Drawings persist in LocalStorage
+- 🔍 **Geocoding** - Search locations with OpenStreetMap Nominatim
+- 🎨 **Modern UI** - Glassmorphism design with Tailwind CSS
+- 📱 **Responsive** - Works on desktop, tablet, and mobile
+- 🧪 **Tested** - End-to-end tests with Playwright
+
+## 📚 Documentation
+
+For complete documentation, see **[DOCUMENTATION.md](./DOCUMENTATION.md)**
+
+### Quick Links
+- [Setup Instructions](./DOCUMENTATION.md#setup-instructions)
+- [Architecture Overview](./DOCUMENTATION.md#architecture--state-management)
+- [Component Documentation](./DOCUMENTATION.md#component-documentation)
+- [API Documentation](./DOCUMENTATION.md#api-documentation)
+- [Testing Guide](./DOCUMENTATION.md#testing)
+- [Deployment Guide](./DOCUMENTATION.md#deployment)
+
+## 🏗️ Tech Stack
+
+| Category | Technology |
+|----------|-----------|
+| **Framework** | React 18.2 + TypeScript 5.3 |
+| **Build Tool** | Vite 5.1 |
+| **Map Library** | MapLibre GL JS 4.0 |
+| **State Management** | Zustand 4.5 |
+| **Styling** | Tailwind CSS 3.4 |
+| **Drawing** | Mapbox GL Draw 1.4 |
+| **Testing** | Playwright 1.41 |
+| **Icons** | Lucide React |
+
+## 📁 Project Structure
+
+```
+flowbit-map-challenge/
+├── FrontEnd/
+│   ├── src/
+│   │   ├── app/              # Application entry point
+│   │   ├── features/         # Feature modules
+│   │   │   ├── layout/       # UI layout components
+│   │   │   └── map/          # Map components & logic
+│   │   └── styles/           # Global styles
+│   └── TEST/                 # Test files
+├── dist/                     # Production build
+├── DOCUMENTATION.md          # Complete documentation
+└── README.md                 # This file
+```
+
+## 🎯 Key Commands
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
+| `npm run test` | Run Playwright tests |
+
+## 🌐 Environment Variables
+
+No environment variables required for basic usage. The app uses public APIs:
+- **WMS**: NRW DOP (North Rhine-Westphalia aerial imagery)
+- **Geocoding**: Nominatim (OpenStreetMap)
+
+For custom configurations, see [Environment Setup](./DOCUMENTATION.md#environment-variables).
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+npm run test
+
+# Run in headed mode (see browser)
+npx playwright test --headed
+
+# Debug mode
+npx playwright test --debug
+```
+
+## 📦 Deployment
+
+### Quick Deploy to Vercel
+```bash
+npm i -g vercel
+vercel
+```
+
+### Quick Deploy to Netlify
+```bash
+npm i -g netlify-cli
+netlify deploy --prod
+```
+
+For detailed deployment instructions, see [Deployment Guide](./DOCUMENTATION.md#deployment).
+
+## 🏛️ Architecture Highlights
 
 ### State Management
--   **Zustand**: Used for UI state (Sidebar, Active Tool) and Map instance management. It is lighter than Redux and easier to use than Context for frequent updates.
+- **Zustand** for lightweight, performant state
+- Two stores: `ui-store` (UI state) and `map-store` (map instances)
 
-### Folder Structure
-```
-src/
-├── components/
-│   ├── layout/    # Sidebar, Layout wrappers
-│   └── map/       # MapView, Controls, SearchBar
-├── store/         # Zustand stores
-└── ...
-```
+### Performance
+- **WebGL Rendering** - Hardware-accelerated graphics
+- **Code Splitting** - Automatic chunk optimization
+- **Debounced Search** - Reduced API calls
+- **LocalStorage Caching** - Persistent data
 
-## Performance Strategy
--   **WebGL Rendering**: All vector data (drawings) are rendered via WebGL.
--   **Debouncing**: Search inputs and map move events (if used for fetching) are debounced.
--   **Code Splitting**: Vite automatically splits chunks. MapLibre is large, so it's loaded only when the Map component mounts.
+### Design System
+- **Glassmorphism** - Modern frosted glass effects
+- **Custom Colors** - Brand and neutral palettes
+- **Animations** - Smooth transitions and micro-interactions
 
-## Testing Strategy
--   **Playwright**: End-to-End tests cover critical user flows:
-    -   Map rendering
-    -   Sidebar interaction
-    -   Search functionality
-    -   Zoom controls
+## 🤝 Contributing
 
-## Getting Started
+1. Fork the repository
+2. Create your feature branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m 'Add amazing feature'`
+4. Push to the branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
 
-1.  **Install Dependencies**
-    ```bash
-    npm install
-    ```
+## 📄 License
 
-2.  **Run Development Server**
-    ```bash
-    npm run dev
-    ```
+This project is licensed under the MIT License.
 
-3.  **Run Tests**
-    ```bash
-    npx playwright test
-    ```
+## 🔗 Links
 
-## Tradeoffs & Decisions
--   **Nominatim**: Used for geocoding as it's free. For a commercial app, I would suggest Mapbox Geocoding or Google Places for better accuracy.
--   **MapboxDraw**: Used for drawing. It's powerful but adds bundle size. For simple needs, a custom implementation might be lighter, but Draw is robust.
+- **Repository**: [github.com/WhiteHacker000/FlowBIT_Map](https://github.com/WhiteHacker000/FlowBIT_Map)
+- **Documentation**: [DOCUMENTATION.md](./DOCUMENTATION.md)
+- **Issues**: [GitHub Issues](https://github.com/WhiteHacker000/FlowBIT_Map/issues)
 
-## Time Spent
--   **Planning**: 15 mins
--   **Setup**: 10 mins
--   **Core Implementation**: 45 mins
--   **Bonus Features**: 30 mins
--   **Testing & Polish**: 20 mins
--   **Total**: ~2 hours
+## 🙏 Acknowledgments
+
+- **MapLibre GL JS** - Open-source map rendering
+- **OpenStreetMap** - Map data and geocoding
+- **NRW Geobasis** - WMS aerial imagery
+- **Tailwind CSS** - Utility-first CSS framework
+
+---
+
+**Built with ❤️ using React, TypeScript, and MapLibre GL**
+
+*Last Updated: November 29, 2025*
